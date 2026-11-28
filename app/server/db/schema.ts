@@ -23,6 +23,31 @@ export const users = sqliteTable(
   ],
 );
 
+export const authCredentials = sqliteTable('auth_credentials', {
+  userId: integer('user_id')
+    .primaryKey()
+    .references(() => users.id, { onDelete: 'restrict' }),
+  loginId: text('login_id').notNull().unique(),
+  passwordHash: text('password_hash').notNull(),
+  disabledAt: integer('disabled_at'),
+});
+
+export const authSessions = sqliteTable('auth_sessions', {
+  tokenHash: text('token_hash').primaryKey(),
+  userId: integer('user_id')
+    .notNull()
+    .references(() => users.id, { onDelete: 'restrict' }),
+  createdAt: integer('created_at').notNull(),
+  expiresAt: integer('expires_at').notNull(),
+  revokedAt: integer('revoked_at'),
+});
+
+export const authAttempts = sqliteTable('auth_attempts', {
+  key: text('key').primaryKey(),
+  count: integer('count').notNull(),
+  expiresAt: integer('expires_at').notNull(),
+});
+
 export const sources = sqliteTable('sources', {
   id: integer('id').primaryKey({ autoIncrement: true }),
   title: text('title').notNull(),
