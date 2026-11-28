@@ -8,6 +8,7 @@ export default defineNuxtConfig({
   },
   compatibilityDate: '2026-10-24',
   modules: [
+    'nuxt-auth-utils',
     '@nuxt/ui',
     '@nuxt/eslint',
     function (_options, nuxt) {
@@ -23,6 +24,14 @@ export default defineNuxtConfig({
       });
     },
   ],
+  auth: { loadStrategy: 'none' },
+  runtimeConfig: {
+    session: {
+      name: 'mediquest-session',
+      maxAge: 28800,
+      cookie: { httpOnly: true, sameSite: 'strict', path: '/' },
+    },
+  },
   css: ['~/assets/css/main.css'],
   devtools: { enabled: false },
   ui: { fonts: false },

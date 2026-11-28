@@ -18,6 +18,7 @@
     "test:e2e": "node scripts/test-e2e.ts && node scripts/test-e2e.ts --config playwright.admin.config.ts && playwright test --config playwright.preview.config.ts",
     "build": "nuxt build",
     "start": "node .output/server/index.mjs",
+    "auth:initialize": "node scripts/auth-initialize.ts",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "node scripts/db-migrate.ts",
     "db:seed": "node scripts/db-seed.ts",
@@ -25,10 +26,12 @@
     "db:restore": "node scripts/db-restore.ts"
   },
   "dependencies": {
+    "@adonisjs/hash": "9.1.1",
     "@nuxt/ui": "4.12.0",
     "better-sqlite3": "13.0.3",
     "drizzle-orm": "0.45.4",
     "nuxt": "4.6.3",
+    "nuxt-auth-utils": "0.6.2",
     "tailwindcss": "^4.0.0",
     "vue": "^3.5.0",
     "vue-router": "5.4.0"

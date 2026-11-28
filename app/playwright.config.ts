@@ -18,6 +18,8 @@ export default defineConfig({
     command: 'npm run build && npm run start',
     url: 'http://127.0.0.1:3100/api/health',
     env: {
+      NUXT_APP_SECRET:
+        'test-only-browser-secret-at-least-thirty-two-characters',
       NITRO_HOST: '127.0.0.1',
       NITRO_PORT: '3100',
       MEDIQUEST_DB_PATH: e2eDatabasePath(),
